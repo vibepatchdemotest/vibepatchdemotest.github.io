@@ -1,0 +1,11 @@
+{
+  "version": 3,
+  "file": "app.js",
+  "sourceRoot": "",
+  "sources": ["../src/app.source.js"],
+  "sourcesContent": [
+    "/* Seedling front-end source (demo). Build: esbuild --minify=false --sourcemap */\nconst SEEDLING_CONFIG = { firebaseApiKey: \"AIzaSyDUMMYDEMOKEY0000000000000000000\" };\nfunction render() { /* ... */ }\n"
+  ],
+  "names": [],
+  "mappings": "AAAA,CAAC;AACD,CAAC"
+}
