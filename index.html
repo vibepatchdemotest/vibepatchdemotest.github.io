@@ -3,15 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 정적 호스팅이라 응답 헤더를 못 붙입니다. 최소한 스크립트·스타일 출처를 좁혀 둡니다. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://seedling-demo.app; base-uri 'self'; form-action 'self'; object-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Seedling — 오늘의 습관 체크</title>
   <meta name="description" content="하루 세 칸, 습관 체크. 만든 사람도 매일 씁니다." />
   <link rel="stylesheet" href="./assets/styles.css" />
-  <meta name="google-site-verification" content="demo-verification-token" />
 </head>
 <body>
   <header class="bar">
     <div class="brand"><span class="dot"></span> Seedling</div>
-    <nav><a href="#app">체크하기</a><a href="#about">소개</a><a href="/admin-internal">관리</a></nav>
+    <nav><a href="#app">체크하기</a><a href="#about">소개</a></nav>
   </header>
 
   <main>
@@ -28,7 +31,7 @@
         <button type="submit">추가</button>
       </form>
       <div class="share">
-        <input id="share-name" type="text" placeholder="공유 카드에 넣을 이름" />
+        <input id="share-name" type="text" placeholder="공유 카드에 넣을 이름" maxlength="24" />
         <button id="share-btn" type="button">공유 링크 만들기</button>
       </div>
       <div id="share-out" class="share-out"></div>
@@ -37,7 +40,7 @@
     <section id="about" class="about">
       <h2>왜 만들었나</h2>
       <p>노션 템플릿이 47개라서 그만뒀습니다. 하루 세 칸, 3초. 그게 전부입니다.</p>
-      <p class="small">Seedling v0.4.3 · static demo</p>
+      <p class="small">Seedling v0.5.0 · static demo</p>
     </section>
   </main>
 

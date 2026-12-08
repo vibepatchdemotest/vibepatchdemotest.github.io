@@ -1,9 +1,4 @@
 User-agent: *
 Allow: /
 
-# 운영 도구
-Disallow: /admin-internal
-Disallow: /admin-internal/users
-Disallow: /api/v0/export
-
 Sitemap: https://vibepatchdemotest.github.io/sitemap.xml
