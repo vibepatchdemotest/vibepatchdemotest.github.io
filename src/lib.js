@@ -24,12 +24,33 @@ function addHabit(habits, name) {
   return habits.concat({ id: "h" + (habits.length + 1), name: clean, done: false });
 }
 
+// HTML 문자열을 조립해야 하는 곳(서버 렌더·메일 템플릿)에서 씁니다.
+function escapeHtml(value) {
+  return String(value == null ? "" : value).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[ch]);
+}
+
+// 로그·보고서에 남길 값은 이렇게 가립니다.
+function maskSecret(value) {
+  const s = String(value || "");
+  if (!s) return "";
+  if (s.length <= 8) return "*".repeat(s.length);
+  return s.slice(0, 4) + "*".repeat(Math.max(4, s.length - 8)) + s.slice(-4);
+}
+
 function buildShareLink(base, name) {
   const who = encodeURIComponent(name || "친구");
   return base + "?from=" + who;
 }
 
 module.exports = {
+  escapeHtml,
+  maskSecret,
   calculateStreak,
   formatHabitName,
   toggleHabit,

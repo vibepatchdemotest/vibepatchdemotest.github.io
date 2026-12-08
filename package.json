@@ -1,6 +1,6 @@
 {
   "name": "seedling-habits",
-  "version": "0.4.3",
+  "version": "0.5.0",
   "private": true,
   "description": "하루 세 칸 습관 체크 — 정적 프런트 + 샘플 API",
   "scripts": {

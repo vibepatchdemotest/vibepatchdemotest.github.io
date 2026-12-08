@@ -1,6 +1,8 @@
 const test = require("node:test");
 const assert = require("node:assert");
 const {
+  escapeHtml,
+  maskSecret,
   calculateStreak,
   formatHabitName,
   toggleHabit,
@@ -48,4 +50,17 @@ test("buildShareLink는 이름을 인코딩해 붙인다", () => {
     "https://example.test/?from=" + encodeURIComponent("지민 & 철수")
   );
   assert.equal(buildShareLink("https://example.test/", ""), "https://example.test/?from=" + encodeURIComponent("친구"));
+});
+
+test("escapeHtml은 태그를 문자로 바꾼다", () => {
+  assert.equal(escapeHtml('<img src=x onerror="alert(1)">'), "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;");
+  assert.equal(escapeHtml(null), "");
+  assert.equal(escapeHtml("김&철"), "김&amp;철");
+});
+
+test("maskSecret은 앞뒤 4자만 남긴다", () => {
+  assert.equal(maskSecret("abcdefghij"), "abcd****ghij");
+  assert.equal(maskSecret("12345678"), "********");
+  assert.equal(maskSecret("short"), "*****");
+  assert.equal(maskSecret(""), "");
 });
